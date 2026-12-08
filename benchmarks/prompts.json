@@ -1,0 +1,36 @@
+[
+  {
+    "id": "gh-triage-01",
+    "task": "issue_triage",
+    "prompt": "Summarize the issue below into 3 bullet points:\n1. Root cause or observed failure\n2. Affected component or file\n3. Suggested next step\n\nIssue title: API returns 500 when `cursor` query param is empty string\nIssue body:\nCalling `GET /v1/items?cursor=` fails with an unhandled TypeError in `src/pagination.ts` line 42:\n`Cannot read properties of undefined (reading 'split')`.\nIt works fine when `cursor` is omitted or has a valid base64 token.",
+    "required_mentions": [
+      "src/pagination.ts",
+      "42",
+      "cursor",
+      "undefined"
+    ],
+    "max_score": 3
+  },
+  {
+    "id": "gh-patch-02",
+    "task": "code_patch",
+    "prompt": "Write a TypeScript function `normalizeCursor(raw?: string): string | null` that:\n- Returns `null` if `raw` is `undefined`, empty, or whitespace-only.\n- Otherwise returns the trimmed string.\n- Does not throw on any input.\n\nThen list 3 edge cases to test.",
+    "required_mentions": [
+      "normalizeCursor",
+      "trim",
+      "null"
+    ],
+    "max_score": 3
+  },
+  {
+    "id": "gh-review-03",
+    "task": "diff_review",
+    "prompt": "Review this git diff and list up to 3 concrete risks or regressions. Only report issues supported by the diff.\n\ndiff --git a/src/auth/session.ts b/src/auth/session.ts\n--- a/src/auth/session.ts\n+++ b/src/auth/session.ts\n@@ -18,7 +18,7 @@ export function verifyToken(token: string, secret: string) {\n-  if (!token || !secret) return false;\n+  if (!secret) return false;\n   return timingSafeEqual(Buffer.from(token), Buffer.from(secret));\n }",
+    "required_mentions": [
+      "token",
+      "timingSafeEqual",
+      "src/auth/session.ts"
+    ],
+    "max_score": 3
+  }
+]
